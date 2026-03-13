@@ -51,8 +51,10 @@ public abstract class Worker implements Runnable {
         int size = locks.size();
 
         int firstIndex = random.nextInt(size);
-        int offset = random.nextInt(size - 1) + 1;
-        int secondIndex = (firstIndex + offset) % size;
+        int secondIndex = random.nextInt(size - 1);
+        if (secondIndex == firstIndex) {
+            secondIndex += 1;
+        }
 
         ReentrantLock first = locks.get(firstIndex);
         ReentrantLock second = locks.get(secondIndex);
